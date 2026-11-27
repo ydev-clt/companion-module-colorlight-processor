@@ -52,6 +52,9 @@ export function setupLayerActions(host: StringActionHost): CompanionActionDefini
   const { conn } = host
   const actions: Record<string, CompanionActionDefinition> = {}
 
+  const identity = deviceIdentity(host)
+  const family = resolveDeviceModel(identity.protocol, identity.modelByte)?.family
+
   // ---- layer ----
   actions[ACTION_ID.LAYER_SET] = {
     name: 'Set Layer Position/Size',
@@ -274,8 +277,6 @@ export function setupLayerActions(host: StringActionHost): CompanionActionDefini
   }
 
   const inputChoices = inputSourceChoices(host)
-  const identity = deviceIdentity(host)
-  const family = resolveDeviceModel(identity.protocol, identity.modelByte)?.family
   /** V and VX choose the screen group from canvas mode, the same way quick preset does. */
   const usesCanvasTarget = family === 'V' || family === 'VX'
   actions[ACTION_ID.VIDEOSRC_SET] = {
@@ -311,8 +312,10 @@ export function setupLayerActions(host: StringActionHost): CompanionActionDefini
         inputSource: string
         gid?: number
       }
+      // V/VX layer index is 1-based, 0 is bkg, while other devices are 0-based.
+      const layer = family === 'V' || family === 'VX' ? o.layer + 1 : o.layer
       const data = videosrcSetData({
-        layer: o.layer,
+        layer,
         // V/VX ignore a leftover button gid and replace it with the canvas target.
         gid: usesCanvasTarget ? undefined : o.gid,
         inputSource: o.inputSource,
