@@ -266,17 +266,32 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
   // ---- testmode ----
   actions[ACTION_ID.TESTMODE_SET] = {
     name: 'Set Test Pattern',
-    description: 'Set the test Pattern.',
+    description: 'Set the built-in test pattern.',
     options: [
       ...deviceAndBroadcastFields(),
       {
-        type: 'number',
-        label: 'Test index',
+        type: 'dropdown',
+        label: 'Test pattern',
         id: 'tp',
-        tooltip: 'Test pattern index; 0 = off, other values = built-in test pattern number.',
         default: 0,
-        min: 0,
-        max: Number.MAX_SAFE_INTEGER
+        choices: [
+          { id: 0, label: 'Off' },
+          { id: 1, label: 'Pure Red' },
+          { id: 2, label: 'Pure Green' },
+          { id: 3, label: 'Pure Blue' },
+          { id: 4, label: 'Pure White' },
+          { id: 5, label: 'Vertical Bar (Moving Horizontally)' },
+          { id: 6, label: 'Horizontal Bar (Moving Vertically)' },
+          { id: 7, label: 'Left Diagonal (Moving Vertically)' },
+          { id: 8, label: 'Right Diagonal (Moving Vertically)' },
+          { id: 9, label: 'White Grid (Moving Down)' },
+          { id: 10, label: 'Gradient Red' },
+          { id: 11, label: 'Gradient Green' },
+          { id: 12, label: 'Gradient Blue' },
+          { id: 13, label: 'Gradient White' },
+          { id: 14, label: 'Pure Black' },
+          { id: 15, label: 'Custom' }
+        ]
       },
       gidField()
     ],

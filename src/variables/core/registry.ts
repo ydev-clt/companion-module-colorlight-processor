@@ -490,7 +490,8 @@ const CMD_DISPLAY: Record<string, CmdDisplay> = {
   blackout: { name: 'Blackout', description: 'blackout_enable (0: off, 1: blackout)' },
   testmode: {
     name: 'Test Pattern',
-    description: 'testmode_pattern (0: off, other: built-in test pattern index)'
+    description:
+      'testmode_pattern (0: off, 1: red, 2: green, 3: blue, 4: white, 5: moving vertical bar, 6: moving horizontal bar, 7: moving left diagonal, 8: moving right diagonal, 9: white grid, 10-13: gradient red/green/blue/white, 14: black, 15: custom)'
   },
   hdrmode: {
     name: 'HDR Mode',
