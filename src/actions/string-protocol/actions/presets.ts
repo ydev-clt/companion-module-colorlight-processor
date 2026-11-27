@@ -37,7 +37,7 @@ export function setupPresetActions(host: StringActionHost): CompanionActionDefin
         label: 'Preset index (1-based)',
         id: 'preset',
         min: 1,
-        max: 64,
+        max: family === 'V' || family === 'VX' ? 128 : Number.MAX_SAFE_INTEGER,
         default: 1
       },
       ...(usesCanvasTarget ? [] : [gidField()])
