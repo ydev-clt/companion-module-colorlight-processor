@@ -1,8 +1,9 @@
 import type { CompanionActionDefinition, CompanionActionDefinitions } from '@companion-module/base'
 import { ACTION_ID } from '../core/ids'
 import { CMD } from '../core/constants'
-import { deviceAndBroadcastFields, gidField, openCloseField, sidFromOptions, withGid } from './_shared'
+import { deviceAndBroadcastFields, gidField, openCloseField, sidFromOptions, withGid, deviceIdentity } from './_shared'
 import type { StringActionHost } from './_shared'
+import { resolveDeviceModel } from '../../../common/device-models'
 
 /**
  * Network port actions:
@@ -16,6 +17,9 @@ import type { StringActionHost } from './_shared'
 export function setupPortActions(host: StringActionHost): CompanionActionDefinitions {
   const { conn } = host
   const actions: Record<string, CompanionActionDefinition> = {}
+
+  const identity = deviceIdentity(host)
+  const family = resolveDeviceModel(identity.protocol, identity.modelByte)?.family
 
   // ---- portout ----
   actions[ACTION_ID.PORTOUT_SET] = {
@@ -85,7 +89,10 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
   // ---- c_depth ----
   actions[ACTION_ID.C_DEPTH_SET] = {
     name: 'Set Screen Group Color Depth',
-    description: 'Set the color depth (8/10/12-bit) of the specified screen group.',
+    description:
+      family === 'V' || family === 'VX'
+        ? 'Set the color depth (8/10-bit) of the specified screen group.'
+        : 'Set the color depth (8/10/12-bit) of the specified screen group.',
     options: [
       ...deviceAndBroadcastFields(),
       {
@@ -93,11 +100,17 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
         label: 'Color depth (bit)',
         id: 'depth',
         default: 8,
-        choices: [
-          { id: 8, label: '8-bit' },
-          { id: 10, label: '10-bit' },
-          { id: 12, label: '12-bit' }
-        ]
+        choices:
+          family === 'V' || family === 'VX'
+            ? [
+                { id: 8, label: '8-bit' },
+                { id: 10, label: '10-bit' }
+              ]
+            : [
+                { id: 8, label: '8-bit' },
+                { id: 10, label: '10-bit' },
+                { id: 12, label: '12-bit' }
+              ]
       },
       gidField()
     ],
