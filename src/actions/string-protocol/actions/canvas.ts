@@ -1,6 +1,7 @@
 import type { CompanionActionDefinition, CompanionActionDefinitions } from '@companion-module/base'
 import { logger } from '../../../common/log'
 import { isCmdOpSupported, type DeviceIdentity } from '../../../common/cmd-support'
+import { resolveDeviceModel } from '../../../common/device-models'
 import { inputVideoSourceFromChoiceId } from '../../../common/input-video-sources'
 import { ACTION_ID } from '../core/ids'
 import { CMD } from '../core/constants'
@@ -68,6 +69,7 @@ async function inSwitcherMode(
 export function setupCanvasActions(host: StringActionHost): CompanionActionDefinitions {
   const { conn } = host
   const identity: DeviceIdentity = deviceIdentity(host)
+  const isU = resolveDeviceModel(identity.protocol, identity.modelByte)?.family === 'U'
   const actions: Record<string, CompanionActionDefinition> = {}
 
   actions[ACTION_ID.LOW_GRAY_SET] = {
@@ -189,7 +191,7 @@ export function setupCanvasActions(host: StringActionHost): CompanionActionDefin
         type: 'number',
         label: 'Internal frame rate (Hz)',
         id: 'fps',
-        min: 0,
+        min: isU ? 23.98 : 23.97,
         max: 240,
         step: 0.01,
         default: 60,
