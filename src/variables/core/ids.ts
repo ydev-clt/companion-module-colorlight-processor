@@ -23,6 +23,7 @@ export enum VARIABLE_ID {
   COLOR_TEMPERATURE = 'color_temperature',
   FREEZE_ENABLE = 'freeze_enable',
   BLACKOUT_ENABLE = 'blackout_enable',
+  BLACKOUT_FADE_TIME = 'blackout_fade_time',
   TESTMODE_PATTERN = 'testmode_pattern',
   HDRMODE = 'hdrmode',
   MUTE_ENABLE = 'mute_enable',

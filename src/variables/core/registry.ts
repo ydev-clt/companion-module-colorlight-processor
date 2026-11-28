@@ -1,4 +1,5 @@
 import { CMD, type Cmd } from '../../common/commands'
+import type { DeviceFamilyId } from '../../common/device-models'
 import { VARIABLE_ID } from './ids'
 
 /**
@@ -42,6 +43,11 @@ export interface VariableSpec {
    * Composite specs ignore this.
    */
   transform?: (value: number) => number
+  /**
+   * Device families this variable is not published for. An unresolved or
+   * family-less model keeps the variable (mirrors command-support `except`).
+   */
+  exceptFamilies?: readonly DeviceFamilyId[]
 }
 
 /**
@@ -56,6 +62,7 @@ type RegistryEntry =
       suffix?: string
       key?: string
       transform?: (value: number) => number
+      exceptFamilies?: readonly DeviceFamilyId[]
     }
   | { variableId: VARIABLE_ID; composite: Record<string, string> }
 
@@ -86,7 +93,15 @@ const REGISTRY_GROUPS: RegistryGroup[] = [
   },
   {
     cmd: CMD.BLACKOUT,
-    entries: [{ field: 'en', variableId: VARIABLE_ID.BLACKOUT_ENABLE }]
+    entries: [
+      { field: 'en', variableId: VARIABLE_ID.BLACKOUT_ENABLE, suffix: 'blackout_enable (0: off, 1: blackout)' },
+      {
+        field: 'fade_time',
+        variableId: VARIABLE_ID.BLACKOUT_FADE_TIME,
+        suffix: 'blackout_fade_time (milliseconds)',
+        exceptFamilies: ['U']
+      }
+    ]
   },
   {
     cmd: CMD.TESTMODE,
@@ -487,7 +502,7 @@ const CMD_DISPLAY: Record<string, CmdDisplay> = {
   bright: { name: 'Brightness' },
   colortemp: { name: 'Color Temperature' },
   freeze: { name: 'Freeze', description: 'freeze_enable (0: off, 1: freeze)' },
-  blackout: { name: 'Blackout', description: 'blackout_enable (0: off, 1: blackout)' },
+  blackout: { name: 'Blackout' },
   testmode: {
     name: 'Test Pattern',
     description:
@@ -624,7 +639,8 @@ function buildGroups(): CmdVariableGroup[] {
         variableId: e.variableId,
         displayName: buildDisplayName(cmdDisplay, e.suffix),
         key: e.key,
-        transform: e.transform
+        transform: e.transform,
+        exceptFamilies: e.exceptFamilies
       }
     })
     out.push({ cmd: g.cmd, specs })

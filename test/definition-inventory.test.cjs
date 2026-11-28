@@ -84,6 +84,7 @@ const VARIABLE_IDS = [
   'allports_enable',
   'background_box',
   'blackout_enable',
+  'blackout_fade_time',
   'brightness',
   'brightness_compensation',
   'canvas_mode',

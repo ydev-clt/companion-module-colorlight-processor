@@ -3,6 +3,7 @@ import type { CltProcessorType } from '../common/types'
 import { logger } from '../common/log'
 import { FEEDBACK_ID } from '../common/feedback-ids'
 import { isCmdOpSupported, type DeviceIdentity } from '../common/cmd-support'
+import { resolveDeviceModel } from '../common/device-models'
 import { CMD } from '../common/commands'
 import { INITIAL_SCREEN_COMMANDS, POLL_CATALOG } from './initial'
 import { getSpecsByCmd } from './core/registry'
@@ -38,10 +39,12 @@ export function listPublishedVariables(
   groupListKnown: boolean
 ): Record<string, { name: string }> {
   const out: Record<string, { name: string }> = {}
+  const family = resolveDeviceModel(device.protocol, device.modelByte)?.family
   for (const entry of POLL_CATALOG) {
     if (entry.phase !== 'initial' || entry.scope !== 'device') continue
     if (!isCmdOpSupported(entry.cmd, 'get', device)) continue
     for (const spec of getSpecsByCmd(entry.cmd)) {
+      if (family !== undefined && spec.exceptFamilies?.includes(family)) continue
       out[publishVariableId('device', spec.variableId)] = { name: spec.displayName }
     }
   }
@@ -49,6 +52,7 @@ export function listPublishedVariables(
   for (const slot of slots) {
     if (!screenCommands.has(slot.cmd) || !isCmdOpSupported(slot.cmd, 'get', device)) continue
     for (const spec of getSpecsByCmd(slot.cmd)) {
+      if (family !== undefined && spec.exceptFamilies?.includes(family)) continue
       out[publishVariableId('screen-group', spec.variableId, slot.gid)] = { name: spec.displayName }
     }
   }

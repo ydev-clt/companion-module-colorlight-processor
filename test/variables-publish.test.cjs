@@ -73,3 +73,22 @@ test('an unknown list publishes device variables only', () => {
     false
   )
 })
+
+test('blackout variables split descriptions and U-series hides fade time', () => {
+  const u9defs = listPublishedVariables(u9, buildScreenGroupPlan(u9, [1]), true)
+  assert.equal(u9defs.sg_1_blackout_enable !== undefined, true)
+  assert.equal(
+    u9defs.sg_1_blackout_enable.name.includes('blackout_enable (0: off, 1: blackout)'),
+    true
+  )
+  assert.equal(u9defs.sg_1_blackout_enable.name.includes('blackout_fade_time'), false)
+  assert.equal(u9defs.sg_1_blackout_fade_time, undefined)
+
+  const v10defs = listPublishedVariables(v10, buildScreenGroupPlan(v10, [1, 2]), true)
+  assert.equal(v10defs.sg_1_blackout_enable !== undefined, true)
+  assert.equal(v10defs.sg_1_blackout_fade_time !== undefined, true)
+  assert.equal(
+    v10defs.sg_1_blackout_fade_time.name.includes('blackout_fade_time (milliseconds)'),
+    true
+  )
+})
