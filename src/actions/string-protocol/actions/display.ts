@@ -1,4 +1,4 @@
-import type { CompanionActionDefinition, CompanionActionDefinitions } from '@companion-module/base'
+import type { CompanionActionDefinition, CompanionActionDefinitions, SomeCompanionActionInputField } from '@companion-module/base'
 import { logger } from '../../../common/log'
 import { ACTION_ID } from '../core/ids'
 import { CMD } from '../core/constants'
@@ -15,6 +15,7 @@ import {
 import type { StringActionHost } from './_shared'
 import { DeviceProtocolEnum } from '../../../common/types'
 import { isCmdOpSupported, type DeviceIdentity } from '../../../common/cmd-support'
+import { resolveDeviceModel } from '../../../common/device-models'
 
 /**
  * Display / picture actions:
@@ -44,11 +45,14 @@ async function sendOpenCloseOrToggle(
   identity: DeviceIdentity,
   cmd: string,
   featureName: 'Freeze' | 'Blackout',
-  options: { deviceId: number; isSelectAll: boolean; enableStatus: number; gid?: number }
+  options: { deviceId: number; isSelectAll: boolean; enableStatus: number; gid?: number; fadeTime?: number }
 ): Promise<void> {
   const sid = sidFromOptions(options.isSelectAll, options.deviceId)
   const data: Record<string, unknown> = {}
   withGid(options.gid, data)
+  if (options.fadeTime !== undefined) {
+    data.fade_time = options.fadeTime
+  }
 
   if (options.enableStatus !== 2) {
     data.en = options.enableStatus
@@ -77,6 +81,7 @@ async function sendOpenCloseOrToggle(
 export function setupDisplayActions(host: StringActionHost): CompanionActionDefinitions {
   const { conn } = host
   const identity: DeviceIdentity = deviceIdentity(host)
+  const isU = resolveDeviceModel(identity.protocol, identity.modelByte)?.family === 'U'
   const actions: Record<string, CompanionActionDefinition> = {}
 
   // ---- bright (brightness) ----
@@ -253,13 +258,35 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
   }
 
   // ---- blackout ----
+  const blackoutFadeTimeField: SomeCompanionActionInputField = {
+    type: 'number',
+    label: 'Blackout fade time (ms)',
+    tooltip: 'Fade time for the blackout transition in milliseconds.',
+    id: 'fadeTime',
+    min: 0,
+    max: Number.MAX_SAFE_INTEGER,
+    default: 0
+  }
   actions[ACTION_ID.BLACKOUT_SET] = {
     name: 'Set Black Screen',
     description: 'Blackout (en=1), restore (en=0), or toggle the current state.',
-    options: [...deviceAndBroadcastFields(), openCloseToggleField(1), gidField()],
+    options: [
+      ...deviceAndBroadcastFields(),
+      openCloseToggleField(1),
+      ...(!isU ? [blackoutFadeTimeField] : []),
+      gidField()
+    ],
     callback: async (event) => {
-      const o = event.options as { deviceId: number; isSelectAll: boolean; enableStatus: number; gid?: number }
-      await sendOpenCloseOrToggle(conn, identity, CMD.BLACKOUT, 'Blackout', o)
+      const o = event.options as {
+        deviceId: number
+        isSelectAll: boolean
+        enableStatus: number
+        fadeTime?: number
+        gid?: number
+      }
+      // U-series does not support a blackout fade time; the field is hidden and 0 is sent.
+      const fadeTime = isU ? 0 : Number(o.fadeTime ?? 0)
+      await sendOpenCloseOrToggle(conn, identity, CMD.BLACKOUT, 'Blackout', { ...o, fadeTime })
     }
   }
 
