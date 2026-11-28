@@ -162,7 +162,7 @@ Variable names follow two rules:
 | `color_temperature`                      | Color temperature value                                      |
 | `freeze_enable`                          | 0 = off, 1 = frozen                                          |
 | `blackout_enable`                        | 0 = normal, 1 = blackout                                     |
-| `testmode_pattern`                       | Test pattern index (0 = off)                                 |
+| `testmode_pattern`                       | 0 off, 1 red, 2 green, 3 blue, 4 white, 5–9 moving bars/grid, 10–13 gradients, 14 black, 15 custom |
 | `hdrmode`                                | 0 off, 1 auto, 2–4 HDR10, 5–7 HLG                            |
 | `mute_enable`                            | 0 = off, 1 = muted                                           |
 | `fade_enable`                            | 0 = off, 1 = on                                              |
@@ -201,7 +201,7 @@ Variable names follow two rules:
 | `color_temperature`               | Color temperature value                                  |
 | `freeze_enable`                   | 0 = off, 1 = frozen                                      |
 | `blackout_enable`                 | 0 = normal, 1 = blackout                                 |
-| `testmode_pattern`                | Test pattern index (0 = off)                             |
+| `testmode_pattern`                | 0 off, 1 red, 2 green, 3 blue, 4 white, 5–9 moving bars/grid, 10–13 gradients, 14 black, 15 custom |
 | `screen_color_depth`              | 8, 10 or 12 (bits)                                       |
 | `screen_color_temperature_r`      | Red gain, percentage                                     |
 | `screen_color_temperature_g`      | Green gain, percentage                                   |
