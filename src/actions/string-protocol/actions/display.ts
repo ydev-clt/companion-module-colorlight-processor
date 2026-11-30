@@ -332,6 +332,22 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
   }
 
   // ---- hdrmode ----
+  // U-series does not support the HDR10 DCI-P3 and Rec.709 force modes.
+  const hdrmodeChoices: Array<{ id: number; label: string }> = [
+    { id: 0, label: 'Off' },
+    { id: 1, label: 'Auto' },
+    { id: 2, label: 'Force HDR10 (Rec.2020)' },
+    ...(!isU
+      ? [
+          { id: 3, label: 'Force HDR10 (DCI-P3)' },
+          { id: 4, label: 'Force HDR10 (Rec.709)' }
+        ]
+      : []),
+    { id: 5, label: 'Force HLG (Rec.2020)' },
+    { id: 6, label: 'Force HLG (DCI-P3)' },
+    { id: 7, label: 'Force HLG (Rec.709)' }
+  ]
+
   actions[ACTION_ID.HDRMODE_SET] = {
     name: 'Set HDR Mode',
     description: 'Set the HDR mode.',
@@ -342,16 +358,7 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
         label: 'HDR mode',
         id: 'mode',
         default: 0,
-        choices: [
-          { id: 0, label: 'Off' },
-          { id: 1, label: 'Auto' },
-          { id: 2, label: 'Force HDR10 (Rec.2020)' },
-          { id: 3, label: 'Force HDR10 (DCI-P3)' },
-          { id: 4, label: 'Force HDR10 (Rec.709)' },
-          { id: 5, label: 'Force HLG (Rec.2020)' },
-          { id: 6, label: 'Force HLG (DCI-P3)' },
-          { id: 7, label: 'Force HLG (Rec.709)' }
-        ]
+        choices: hdrmodeChoices
       },
       gidField()
     ],
