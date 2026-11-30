@@ -210,6 +210,7 @@ test('V10 polls every screen-group command on gid 1', () => {
       'colortemp:1',
       'freeze:1',
       'blackout:1',
+      'blackout:1',
       'testmode:1',
       'c_depth:1',
       'ct_r:1',
@@ -231,6 +232,33 @@ test('V10 polls every screen-group command on gid 1', () => {
       data: { gid: 1 }
     }
   )
+})
+
+test('blackout fade_time is read via a separate query get on non-U devices', () => {
+  const v10 = { protocol: 'B-Protocol', modelByte: 50 }
+  const u9 = { protocol: 'B-Protocol', modelByte: 35 }
+  const v10Blackout = selectPollRequests(v10, buildScreenGroupPlan(v10, [1])).filter(
+    (request) => request.cmd === 'blackout'
+  )
+  assert.deepEqual(
+    v10Blackout.map((request) => request.data),
+    [
+      { gid: 1 },
+      { gid: 1, query: 1 }
+    ]
+  )
+  const u9Blackout = selectPollRequests(u9, buildScreenGroupPlan(u9, [1])).filter(
+    (request) => request.cmd === 'blackout'
+  )
+  assert.deepEqual(
+    u9Blackout.map((request) => request.data),
+    [{ gid: 1 }]
+  )
+})
+
+test('blackout projection separates en from fade_time', () => {
+  assert.deepEqual(projectPollData('blackout', { en: 1, gid: 1 }), { blackout_enable: 1 })
+  assert.deepEqual(projectPollData('blackout', { fade_time: 20, gid: 1 }), { blackout_fade_time: 20 })
 })
 
 test('canvas sync projection follows valid and numeric rules', () => {

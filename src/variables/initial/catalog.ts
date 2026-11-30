@@ -1,5 +1,6 @@
 import { CMD, type Cmd } from '../../common/commands'
 import { isCmdOpSupported, type DeviceIdentity } from '../../common/cmd-support'
+import { resolveDeviceModel } from '../../common/device-models'
 import { extractValuesForCmd } from '../core/registry'
 import type { ScreenGroupSlot } from '../screen-groups'
 import { projectPortOutput } from './port-output'
@@ -106,12 +107,21 @@ const SCREEN_COMMAND_SET = new Set<Cmd>(INITIAL_SCREEN_COMMANDS)
  * Shared by the startup poll and by the one-shot sync that runs when a push
  * adds a screen group. Commands that are not initial screen-group entries are
  * skipped.
+ *
+ * `blackout` is read twice on non-U devices: the plain get returns only `en`,
+ * so a second get with `query: 1` is needed to read `fade_time` (the two
+ * responses expose disjoint fields — `en` vs `fade_time`). U-series has no
+ * `fade_time`, so it keeps the single plain get.
  */
-export function selectScreenRequests(slots: readonly ScreenGroupSlot[]): PollRequest[] {
+export function selectScreenRequests(slots: readonly ScreenGroupSlot[], device?: DeviceIdentity): PollRequest[] {
   const requests: PollRequest[] = []
+  const wantFadeQuery = device !== undefined && resolveDeviceModel(device.protocol, device.modelByte)?.family !== 'U'
   for (const slot of slots) {
     if (!SCREEN_COMMAND_SET.has(slot.cmd)) continue
     requests.push({ cmd: slot.cmd, sid: POLL_SID, gid: slot.gid, data: { gid: slot.gid } })
+    if (slot.cmd === CMD.BLACKOUT && wantFadeQuery) {
+      requests.push({ cmd: slot.cmd, sid: POLL_SID, gid: slot.gid, data: { gid: slot.gid, query: 1 } })
+    }
   }
   return requests
 }
@@ -122,7 +132,7 @@ export function selectScreenRequests(slots: readonly ScreenGroupSlot[]): PollReq
  * Unsupported device commands are omitted. `portout` samples port 1.
  */
 export function selectPollRequests(device: DeviceIdentity, slots: readonly ScreenGroupSlot[]): PollRequest[] {
-  const requests = selectScreenRequests(slots)
+  const requests = selectScreenRequests(slots, device)
   for (const item of POLL_CATALOG) {
     if (item.phase !== 'initial' || item.scope !== 'device') continue
     if (!isCmdOpSupported(item.cmd, 'get', device)) continue

@@ -36,7 +36,7 @@ export interface InitialPollArgs {
 export async function runInitialPoll(args: InitialPollArgs): Promise<void> {
   const requests =
     args.includeDeviceRequests === false
-      ? selectScreenRequests(args.slots)
+      ? selectScreenRequests(args.slots, args.identity)
       : selectPollRequests(args.identity, args.slots)
   const label = args.logLabel ?? 'initial poll'
   for (const request of requests) {
