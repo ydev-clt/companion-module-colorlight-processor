@@ -517,7 +517,8 @@ const CMD_DISPLAY: Record<string, CmdDisplay> = {
   hdrmode: {
     name: 'HDR Mode',
     description:
-      'hdrmode (0: off, 1: auto, 2: HDR10 Rec.2020, 3: HDR10 DCI-P3, 4: HDR10 Rec.709, 5: HLG Rec.2020, 6: HLG DCI-P3, 7: HLG Rec.709)'
+      // 'hdrmode (0: off, 1: auto, 2: HDR10 Rec.2020, 3: HDR10 DCI-P3, 4: HDR10 Rec.709, 5: HLG Rec.2020, 6: HLG DCI-P3, 7: HLG Rec.709)'
+      'hdrmode (0: off, 1: auto, 2: HDR10 Rec.2020, 5: HLG Rec.2020, 6: HLG DCI-P3, 7: HLG Rec.709)'
   },
   mute: { name: 'Mute', description: 'mute_enable (0: off, 1: muted)' },
   fade: { name: 'Fade', description: 'fade_enable (0: off, 1: on)' },
