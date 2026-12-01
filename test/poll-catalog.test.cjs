@@ -258,7 +258,7 @@ test('blackout fade_time is read via a separate query get on non-U devices', () 
 
 test('blackout projection separates en from fade_time', () => {
   assert.deepEqual(projectPollData('blackout', { en: 1, gid: 1 }), { blackout_enable: 1 })
-  assert.deepEqual(projectPollData('blackout', { fade_time: 20, gid: 1 }), { blackout_fade_time: 20 })
+  assert.deepEqual(projectPollData('blackout', { fade_time: 1500, gid: 1 }), { blackout_fade_time: 1.5 })
 })
 
 test('canvas sync projection follows valid and numeric rules', () => {

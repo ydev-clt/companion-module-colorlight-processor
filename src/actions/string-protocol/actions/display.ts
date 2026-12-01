@@ -1,4 +1,8 @@
-import type { CompanionActionDefinition, CompanionActionDefinitions, SomeCompanionActionInputField } from '@companion-module/base'
+import type {
+  CompanionActionDefinition,
+  CompanionActionDefinitions,
+  SomeCompanionActionInputField
+} from '@companion-module/base'
 import { logger } from '../../../common/log'
 import { ACTION_ID } from '../core/ids'
 import { CMD } from '../core/constants'
@@ -260,11 +264,12 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
   // ---- blackout ----
   const blackoutFadeTimeField: SomeCompanionActionInputField = {
     type: 'number',
-    label: 'Blackout fade time (ms)',
-    tooltip: 'Fade time for the blackout transition in milliseconds.',
+    label: 'Blackout fade time (s)',
+    tooltip: 'Fade time for the blackout transition in seconds, rounded to one decimal place.',
     id: 'fadeTime',
     min: 0,
-    max: Number.MAX_SAFE_INTEGER,
+    max: 3,
+    step: 0.1,
     default: 0
   }
   actions[ACTION_ID.BLACKOUT_SET] = {
@@ -285,7 +290,9 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
         gid?: number
       }
       // U-series does not support a blackout fade time; the field is hidden and 0 is sent.
-      const fadeTime = isU ? 0 : Number(o.fadeTime ?? 0)
+      // The field is entered in seconds (0–3, one decimal); the protocol expects milliseconds.
+      const seconds = Math.max(0, Math.min(3, Number(o.fadeTime ?? 0)))
+      const fadeTime = isU ? 0 : Math.round(seconds * 10) * 100
       await sendOpenCloseOrToggle(conn, identity, CMD.BLACKOUT, 'Blackout', { ...o, fadeTime })
     }
   }
@@ -303,20 +310,20 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
         default: 0,
         choices: [
           { id: 0, label: 'Off' },
-          { id: 1, label: 'Pure Red' },
-          { id: 2, label: 'Pure Green' },
-          { id: 3, label: 'Pure Blue' },
-          { id: 4, label: 'Pure White' },
-          { id: 5, label: 'Vertical Bar (Moving Horizontally)' },
-          { id: 6, label: 'Horizontal Bar (Moving Vertically)' },
-          { id: 7, label: 'Left Diagonal (Moving Vertically)' },
-          { id: 8, label: 'Right Diagonal (Moving Vertically)' },
-          { id: 9, label: 'White Grid (Moving Down)' },
-          { id: 10, label: 'Gradient Red' },
-          { id: 11, label: 'Gradient Green' },
-          { id: 12, label: 'Gradient Blue' },
-          { id: 13, label: 'Gradient White' },
-          { id: 14, label: 'Pure Black' },
+          { id: 1, label: 'Red' },
+          { id: 2, label: 'Green' },
+          { id: 3, label: 'Blue' },
+          { id: 4, label: 'White' },
+          { id: 5, label: 'Scrolling lines(horizontal)' },
+          { id: 6, label: 'Scrolling lines(vertical)' },
+          { id: 7, label: 'Diagonal scrolling lines(45°)' },
+          { id: 8, label: 'Diagonal scrolling lines(135°)' },
+          { id: 9, label: 'Scrolling Lines 45° grids' },
+          { id: 10, label: 'Red ramp' },
+          { id: 11, label: 'Green ramp' },
+          { id: 12, label: 'Blue ramp' },
+          { id: 13, label: 'White ramp' },
+          { id: 14, label: 'Black' },
           { id: 15, label: 'Custom' }
         ]
       },

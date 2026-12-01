@@ -77,6 +77,11 @@ function percentFromRaw(value: number): number {
   return Number((value / 100).toFixed(2))
 }
 
+/** Protocol milliseconds to seconds with one decimal place. */
+function secondsFromMs(value: number): number {
+  return Number((value / 1000).toFixed(1))
+}
+
 const REGISTRY_GROUPS: RegistryGroup[] = [
   // === Display / picture ===
   {
@@ -98,7 +103,8 @@ const REGISTRY_GROUPS: RegistryGroup[] = [
       {
         field: 'fade_time',
         variableId: VARIABLE_ID.BLACKOUT_FADE_TIME,
-        suffix: 'blackout_fade_time (milliseconds)',
+        suffix: 'blackout_fade_time (seconds)',
+        transform: secondsFromMs,
         exceptFamilies: ['U']
       }
     ]
@@ -506,7 +512,7 @@ const CMD_DISPLAY: Record<string, CmdDisplay> = {
   testmode: {
     name: 'Test Pattern',
     description:
-      'testmode_pattern (0: off, 1: red, 2: green, 3: blue, 4: white, 5: moving vertical bar, 6: moving horizontal bar, 7: moving left diagonal, 8: moving right diagonal, 9: white grid, 10-13: gradient red/green/blue/white, 14: black, 15: custom)'
+      'testmode_pattern (0: off, 1: Red, 2: Green, 3: Blue, 4: White, 5: Scrolling lines(horizontal), 6: Scrolling lines(vertical), 7: Diagonal scrolling lines(45°), 8: Diagonal scrolling lines(135°), 9: Scrolling Lines 45° grids, 10-13: Red/Green/Blue/White ramp, 14: Black, 15: Custom)'
   },
   hdrmode: {
     name: 'HDR Mode',
