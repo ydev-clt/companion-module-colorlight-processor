@@ -201,6 +201,7 @@ Variable names follow two rules:
 | `color_temperature`               | Color temperature value                                  |
 | `freeze_enable`                   | 0 = off, 1 = frozen                                      |
 | `blackout_enable`                 | 0 = normal, 1 = blackout                                 |
+| `blackout_fade_time`              | Blackout fade time in milliseconds                       |
 | `testmode_pattern`                | 0 off, 1 red, 2 green, 3 blue, 4 white, 5–9 moving bars/grid, 10–13 gradients, 14 black, 15 custom |
 | `screen_color_depth`              | 8, 10 or 12 (bits)                                       |
 | `screen_color_temperature_r`      | Red gain, percentage                                     |
