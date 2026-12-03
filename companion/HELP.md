@@ -202,7 +202,7 @@ Variable names follow two rules:
 | `freeze_enable`                   | 0 = off, 1 = frozen                                      |
 | `blackout_enable`                 | 0 = normal, 1 = blackout                                 |
 | `blackout_fade_time`              | Blackout fade time in seconds                            |
-| `testmode_pattern`                | 0 off, 1 red, 2 green, 3 blue, 4 white, 5–9 moving bars/grid, 10–13 gradients, 14 black, 15 custom |
+| `testmode_pattern`                | 0: off, 1: Red, 2: Green, 3: Blue, 4: White, 5: Scrolling lines(horizontal), 6: Scrolling lines(vertical), 7: Diagonal scrolling lines(45°), 8: Diagonal scrolling lines(135°), 9: Scrolling 45° grids, 10-13: Red/Green/Blue/White ramp, 14: Black, 15: Custom |
 | `screen_color_depth`              | 8, 10 or 12 (bits)                                       |
 | `screen_color_temperature_r`      | Red gain, percentage                                     |
 | `screen_color_temperature_g`      | Green gain, percentage                                   |

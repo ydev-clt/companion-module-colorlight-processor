@@ -318,7 +318,7 @@ export function setupDisplayActions(host: StringActionHost): CompanionActionDefi
           { id: 6, label: 'Scrolling lines(vertical)' },
           { id: 7, label: 'Diagonal scrolling lines(45°)' },
           { id: 8, label: 'Diagonal scrolling lines(135°)' },
-          { id: 9, label: 'Scrolling Lines 45° grids' },
+          { id: 9, label: 'Scrolling 45° grids' },
           { id: 10, label: 'Red ramp' },
           { id: 11, label: 'Green ramp' },
           { id: 12, label: 'Blue ramp' },

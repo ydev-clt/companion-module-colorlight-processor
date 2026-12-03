@@ -512,7 +512,7 @@ const CMD_DISPLAY: Record<string, CmdDisplay> = {
   testmode: {
     name: 'Test Pattern',
     description:
-      'testmode_pattern (0: off, 1: Red, 2: Green, 3: Blue, 4: White, 5: Scrolling lines(horizontal), 6: Scrolling lines(vertical), 7: Diagonal scrolling lines(45°), 8: Diagonal scrolling lines(135°), 9: Scrolling Lines 45° grids, 10-13: Red/Green/Blue/White ramp, 14: Black, 15: Custom)'
+      'testmode_pattern (0: off, 1: Red, 2: Green, 3: Blue, 4: White, 5: Scrolling lines(horizontal), 6: Scrolling lines(vertical), 7: Diagonal scrolling lines(45°), 8: Diagonal scrolling lines(135°), 9: Scrolling 45° grids, 10-13: Red/Green/Blue/White ramp, 14: Black, 15: Custom)'
   },
   hdrmode: {
     name: 'HDR Mode',
