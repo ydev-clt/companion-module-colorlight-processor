@@ -75,7 +75,7 @@ export const CMD = {
   REBOOT: 'reboot',
   SHUTDOWN: 'shutdown',
   OSD: 'osd',
-  FRAMERATE: 'framerate',
+  FREQ_MULT: 'freq_mult',
   FPS_ADAPT: 'fps_adapt',
   LD_AUDPRESET_IDX: 'ld_audpreset_idx',
   LOW_GRAY: 'low_gray',

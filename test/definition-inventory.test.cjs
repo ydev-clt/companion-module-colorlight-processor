@@ -95,7 +95,7 @@ const VARIABLE_IDS = [
   'dual_3d_mode',
   'fade_enable',
   'fadetime_ms',
-  'framerate_mode',
+  'freq_mult_mode',
   'freeze_enable',
   'gama',
   'hdrmode',

@@ -37,7 +37,7 @@ const initialScreen = [
   'dual_3d',
   'stereo_fmt',
   'vsync_mul',
-  'framerate',
+  'freq_mult',
   'osd',
   'low_gray',
   'canvas_mode',
@@ -242,10 +242,7 @@ test('blackout fade_time is read via a separate query get on non-U devices', () 
   )
   assert.deepEqual(
     v10Blackout.map((request) => request.data),
-    [
-      { gid: 1 },
-      { gid: 1, query: 1 }
-    ]
+    [{ gid: 1 }, { gid: 1, query: 1 }]
   )
   const u9Blackout = selectPollRequests(u9, buildScreenGroupPlan(u9, [1])).filter(
     (request) => request.cmd === 'blackout'

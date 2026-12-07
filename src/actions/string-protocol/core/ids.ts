@@ -77,7 +77,7 @@ export enum ACTION_ID {
   VSYNC_MUL_SET = 'string_vsync_multiplier_set',
 
   // === Frame rate / system ===
-  FRAMERATE_SET = 'string_framerate_set',
+  FREQ_MULT_SET = 'string_freq_mult_set',
   FPS_ADAPT = 'string_fps_adapt',
   OSD_SET = 'string_osd_set',
   LOW_PWR_SET = 'string_low_power_set',

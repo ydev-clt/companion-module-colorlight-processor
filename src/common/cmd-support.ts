@@ -97,7 +97,7 @@ export const CMD_SUPPORT: Partial<Record<Cmd, CmdSupport>> = {
   grp_brtcomp: { get: AB_EXCEPT_U_V_VX, set: AB_EXCEPT_U_V_VX },
   brt_port: { get: AB_EXCEPT_U_V_VX, set: AB_EXCEPT_U_V_VX },
   grp_gain: { get: AB_EXCEPT_U_V_VX, set: AB_EXCEPT_U_V_VX },
-  framerate: { get: AB_EXCEPT_U_V_VX, set: AB_EXCEPT_U_V_VX },
+  freq_mult: { get: AB_EXCEPT_U_V_VX, set: AB_EXCEPT_U_V_VX },
 
   // Both sides A-only
   uh5_st: { get: [A], set: [A] },

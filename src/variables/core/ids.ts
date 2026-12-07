@@ -84,7 +84,7 @@ export enum VARIABLE_ID {
   VSYNC_MUL = 'vsync_multiplier',
 
   // === Frame rate / system / OSD ===
-  FRAMERATE_MODE = 'framerate_mode',
+  FREQ_MULT_MODE = 'freq_mult_mode',
   OSD_ENABLE = 'osd_enable',
   LOW_PWR_ENABLE = 'low_pwr_enable',
   LOW_GRAY_ENABLE = 'low_gray_enable',

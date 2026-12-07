@@ -320,8 +320,8 @@ const REGISTRY_GROUPS: RegistryGroup[] = [
 
   // === Frame rate / system / OSD ===
   {
-    cmd: CMD.FRAMERATE,
-    entries: [{ field: 'mode', variableId: VARIABLE_ID.FRAMERATE_MODE }]
+    cmd: CMD.FREQ_MULT,
+    entries: [{ field: 'mode', variableId: VARIABLE_ID.FREQ_MULT_MODE }]
   },
   {
     cmd: CMD.OSD,
@@ -574,9 +574,9 @@ const CMD_DISPLAY: Record<string, CmdDisplay> = {
     description:
       'vsync_multiplier.enable (0: off, 1: on), vsync_multiplier.method (0: auto, 1: specify multiplier), vsync_multiplier.multiplier (0: off, 1: 2x, ..., 9: 10x)'
   },
-  framerate: {
+  freq_mult: {
     name: 'Frame Rate',
-    description: 'framerate_mode (0: off, 1: auto, 2: fixed, 3: scene fusion, 4: 3D)'
+    description: 'freq_mult_mode (0: off, 1: auto, 2: fixed, 3: scene fusion, 4: 3D)'
   },
   osd: { name: 'OSD', description: 'osd_enable (0: off, 1: on)' },
   low_pwr: { name: 'Low Power', description: 'low_pwr_enable (0: off, 1: on)' },

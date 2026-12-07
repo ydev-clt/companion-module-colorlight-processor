@@ -7,7 +7,7 @@ import type { StringActionHost } from './_shared'
 /**
  * System / frame rate / OSD / low-power actions:
  *  - osd        (§5.4.10)   Text / image / video OSD switch
- *  - framerate  (§5.4.11)   Screen group frame rate multiplier
+ *  - freq_mult  (§5.4.11)   Screen group frame rate multiplier
  *  - fps_adapt  (§5.4.11.3) FPS adaptive switch (B protocol only)
  *  - low_pwr    (§5.4.7)    Low-power energy saving mode (B protocol only)
  */
@@ -64,8 +64,8 @@ export function setupSystemActions(host: StringActionHost): CompanionActionDefin
     }
   }
 
-  // ---- framerate ----
-  actions[ACTION_ID.FRAMERATE_SET] = {
+  // ---- freq_mult ----
+  actions[ACTION_ID.FREQ_MULT_SET] = {
     name: 'Set Screen Group Frame Rate',
     description: 'Set the screen group frame rate multiplication mode.',
     options: [
@@ -90,7 +90,7 @@ export function setupSystemActions(host: StringActionHost): CompanionActionDefin
       const sid = sidFromOptions(o.isSelectAll, o.deviceId)
       const data: Record<string, unknown> = { mode: o.mode }
       withGid(o.gid, data)
-      await conn.sendOnly(CMD.FRAMERATE, 'set', sid, data)
+      await conn.sendOnly(CMD.FREQ_MULT, 'set', sid, data)
     }
   }
 
