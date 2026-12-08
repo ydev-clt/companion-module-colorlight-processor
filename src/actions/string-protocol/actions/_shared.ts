@@ -75,6 +75,23 @@ export function inputSourceChoices(host: StringActionHost): DropdownChoice[] {
   return inputVideoSourceChoices(host.ctx.state.inputVideoSources ?? [], modelLabel)
 }
 
+/**
+ * U-series hint shown above the options: these commands only take effect on
+ * LED screen groups. Returns an empty array on every other family so the
+ * field list stays unchanged there.
+ */
+export function ledGroupOnlyHint(isUSeries: boolean): SomeCompanionActionInputField[] {
+  if (!isUSeries) return []
+  return [
+    {
+      type: 'static-text',
+      id: 'ledGroupOnlyHint',
+      label: 'Note',
+      value: 'Only supported for LED screen groups.'
+    }
+  ]
+}
+
 /** Screen group gid field (used only when the protocol marks it as "optional", see §2) */
 export function gidField(
   defaultValue: number = GID_DEFAULT,

@@ -1,7 +1,15 @@
 import type { CompanionActionDefinition, CompanionActionDefinitions } from '@companion-module/base'
 import { ACTION_ID } from '../core/ids'
 import { CMD } from '../core/constants'
-import { deviceAndBroadcastFields, gidField, openCloseField, sidFromOptions, withGid, deviceIdentity } from './_shared'
+import {
+  deviceAndBroadcastFields,
+  gidField,
+  ledGroupOnlyHint,
+  openCloseField,
+  sidFromOptions,
+  withGid,
+  deviceIdentity
+} from './_shared'
 import type { StringActionHost } from './_shared'
 import { resolveDeviceModel } from '../../../common/device-models'
 
@@ -20,6 +28,7 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
 
   const identity = deviceIdentity(host)
   const family = resolveDeviceModel(identity.protocol, identity.modelByte)?.family
+  const isU = family === 'U'
 
   // ---- portout ----
   actions[ACTION_ID.PORTOUT_SET] = {
@@ -94,6 +103,7 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
         ? 'Set the color depth (8/10-bit) of the specified screen group.'
         : 'Set the color depth (8/10/12-bit) of the specified screen group.',
     options: [
+      ...ledGroupOnlyHint(isU),
       ...deviceAndBroadcastFields(),
       {
         type: 'dropdown',

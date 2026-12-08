@@ -1,6 +1,7 @@
 import type { CompanionActionDefinition, CompanionActionDefinitions } from '@companion-module/base'
 import { logger } from '../../../common/log'
 import { isCmdOpSupported, type DeviceIdentity } from '../../../common/cmd-support'
+import { resolveDeviceModel } from '../../../common/device-models'
 import { ACTION_ID } from '../core/ids'
 import { CMD } from '../core/constants'
 import {
@@ -9,6 +10,7 @@ import {
   finiteNumber,
   gidData,
   gidField,
+  ledGroupOnlyHint,
   openCloseField,
   requestGid,
   sidFromOptions,
@@ -160,6 +162,7 @@ function makeCtGainAction(
 export function setupColorActions(host: StringActionHost): CompanionActionDefinitions {
   const { conn } = host
   const identity = deviceIdentity(host)
+  const isU = resolveDeviceModel(identity.protocol, identity.modelByte)?.family === 'U'
   const actions: Record<string, CompanionActionDefinition> = {}
 
   // ---- colorspace ----
@@ -167,6 +170,7 @@ export function setupColorActions(host: StringActionHost): CompanionActionDefini
     name: 'Set Output Color Space',
     description: 'Set the output color space.',
     options: [
+      ...ledGroupOnlyHint(isU),
       ...deviceAndBroadcastFields(),
       {
         type: 'dropdown',
@@ -231,6 +235,7 @@ export function setupColorActions(host: StringActionHost): CompanionActionDefini
     name: 'Set Virtual Pixel',
     description: 'Enable or disable virtual pixel.',
     options: [
+      ...ledGroupOnlyHint(isU),
       ...deviceAndBroadcastFields(),
       openCloseField(1, { disableAutoExpression: true }),
       {
