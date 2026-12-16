@@ -37,8 +37,7 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
     options: [
       ...deviceAndBroadcastFields(),
       { type: 'number', label: 'Port index (1-based)', id: 'port', min: 1, max: 64, default: 1 },
-      openCloseField(1),
-      gidField()
+      openCloseField(1)
     ],
     callback: async (event) => {
       const o = event.options as {
@@ -46,11 +45,9 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
         isSelectAll: boolean
         port: number
         enableStatus: 0 | 1
-        gid?: number
       }
       const sid = sidFromOptions(o.isSelectAll, o.deviceId)
       const data: Record<string, unknown> = { port: o.port, en: o.enableStatus }
-      withGid(o.gid, data)
       await conn.sendOnly(CMD.PORTOUT, 'set', sid, data)
     }
   }
@@ -59,12 +56,11 @@ export function setupPortActions(host: StringActionHost): CompanionActionDefinit
   actions[ACTION_ID.ALLPORTS_SET] = {
     name: 'Set All Network Ports Output',
     description: 'Enable or disable output on all network ports.',
-    options: [...deviceAndBroadcastFields(), openCloseField(1), gidField()],
+    options: [...deviceAndBroadcastFields(), openCloseField(1)],
     callback: async (event) => {
-      const o = event.options as { deviceId: number; isSelectAll: boolean; enableStatus: 0 | 1; gid?: number }
+      const o = event.options as { deviceId: number; isSelectAll: boolean; enableStatus: 0 | 1 }
       const sid = sidFromOptions(o.isSelectAll, o.deviceId)
       const data: Record<string, unknown> = { en: o.enableStatus }
-      withGid(o.gid, data)
       await conn.sendOnly(CMD.ALLPORTS, 'set', sid, data)
     }
   }

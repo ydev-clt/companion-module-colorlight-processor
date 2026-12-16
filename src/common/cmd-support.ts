@@ -77,7 +77,8 @@ export const CMD_SUPPORT: Partial<Record<Cmd, CmdSupport>> = {
   zerodelay: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
   layer: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
   bg_box: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
-  portout: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
+  // 隐藏网口输出
+  portout: { get: EMPTY_GET, set: EMPTY_GET },
   allports: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
   colorspace: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
   prec_mgr: { get: AB_EXCEPT_V_VX, set: AB_EXCEPT_V_VX },
