@@ -22,6 +22,6 @@
     "entrypoint": "../dist/index.js"
   },
   "manufacturer": "Colorlight",
-  "products": ["U-Series", "Z-Series", "X-Series", "V-Series", "VX-Series", "D-Series", "some S-Series"],
+  "products": ["U-Series", "V10", "V20", "VX20"],
   "keywords": ["LED Processing"]
 }
